@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — EMIKart</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Auth tabs */
+    .auth-tabs {
+      display: flex;
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 1.8rem;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 0.55rem;
+      border-radius: 8px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .auth-tab.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .auth-panel { display: none; }
+    .auth-panel.active { display: block; }
+  </style>
+</head>
+<body data-page="login">
+
+  <!-- Auth background blobs -->
+  <div class="auth-bg"></div>
+
+  <!-- ===== AUTH CARD ===== -->
+  <div class="auth-page">
+    <div class="auth-card">
+
+      <!-- Logo -->
+      <a href="index.html" class="auth-logo">⚡ EMIKart</a>
+      <p style="text-align:center;color:var(--text-muted);font-size:0.85rem;margin-bottom:1.8rem">
+        Your smart EMI shopping companion
+      </p>
+
+      <!-- Tabs: Login / Sign Up -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Login</button>
+        <button class="auth-tab" data-tab="signup">Sign Up</button>
+      </div>
+
+      <!-- ===== LOGIN PANEL ===== -->
+      <div class="auth-panel active" id="login-panel">
+        <h2>Welcome back 👋</h2>
+        <p class="auth-sub">Sign in to your account</p>
+
+        <div id="login-error" class="error-msg">Invalid credentials.</div>
+        <div id="login-success" class="success-msg">Login successful!</div>
+
+        <form class="auth-form" id="login-form">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input
+              type="email"
+              class="form-input"
+              id="login-email"
+              placeholder="you@example.com"
+              autocomplete="email"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-input"
+              id="login-password"
+              placeholder="Your password"
+              autocomplete="current-password"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:0.75rem">
+            Sign In →
+          </button>
+        </form>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <!-- Demo credentials hint -->
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:0.9rem;font-size:0.82rem;color:var(--text-muted)">
+          <strong style="color:var(--text)">New here?</strong> Create a free account using the Sign Up tab above, or use any email/password you signed up with.
+        </div>
+
+        <p class="auth-switch">
+          Don't have an account? <a href="#" onclick="switchToSignup()">Sign up for free</a>
+        </p>
+      </div>
+
+      <!-- ===== SIGNUP PANEL ===== -->
+      <div class="auth-panel" id="signup-panel">
+        <h2>Create account ✨</h2>
+        <p class="auth-sub">Join EMIKart for free</p>
+
+        <div id="signup-error" class="error-msg">Something went wrong.</div>
+        <div id="signup-success" class="success-msg">Account created!</div>
+
+        <form class="auth-form" id="signup-form">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input
+              type="text"
+              class="form-input"
+              id="signup-name"
+              placeholder="Your full name"
+              autocomplete="name"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input
+              type="email"
+              class="form-input"
+              id="signup-email"
+              placeholder="you@example.com"
+              autocomplete="email"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-input"
+              id="signup-password"
+              placeholder="Min. 6 characters"
+              autocomplete="new-password"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input
+              type="password"
+              class="form-input"
+              id="signup-confirm"
+              placeholder="Repeat your password"
+              autocomplete="new-password"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:0.75rem">
+            Create Account →
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account? <a href="#" onclick="switchToLogin()">Sign in</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+  <script>
+    // Quick tab switch helpers
+    function switchToSignup() {
+      document.querySelectorAll('.auth-tab')[1].click();
+    }
+    function switchToLogin() {
+      document.querySelectorAll('.auth-tab')[0].click();
+    }
+
+    // Redirect if already logged in
+    if (getCurrentUser()) {
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

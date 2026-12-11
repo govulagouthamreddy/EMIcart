@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — EMIKart</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="product">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">⚡ EMIKart</a>
+
+    <div class="nav-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" id="nav-search-input" placeholder="Search products..." 
+             onkeydown="if(event.key==='Enter') window.location.href='index.html?q='+this.value" />
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="index.html#products">📦 Products</a></li>
+      <li id="nav-login-link">
+        <a href="login.html" class="btn btn-primary" style="padding:0.45rem 1.1rem">Login</a>
+      </li>
+      <li id="nav-user-area" style="display:none">
+        <div class="nav-user">
+          <div class="user-avatar" id="nav-avatar">U</div>
+          <span class="nav-user-name" id="nav-user-name"></span>
+          <button id="logout-btn" class="btn btn-ghost" style="padding:0.35rem 0.8rem;font-size:0.8rem">Logout</button>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Product content rendered by JS -->
+  <main id="product-content">
+    <div style="text-align:center;padding:4rem;color:var(--text-muted)">
+      Loading product...
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>© 2024 <strong>EMIKart</strong> · <a href="index.html">Home</a> · <a href="login.html">Login</a></p>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
